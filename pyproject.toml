@@ -1,0 +1,129 @@
+# -------------------------------------------------------------------------
+# Build system info so that other people can install your software
+# -------------------------------------------------------------------------
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+# -------------------------------------------------------------------------
+# Basic info
+# -------------------------------------------------------------------------
+[project]
+name = "myproject"
+version = "0.1.0"
+description = "A short description of what your project does."
+readme = "README.md"
+license = "MIT"
+requires-python = ">= 3.13"
+authors = [
+    { name = "Your Name", email = "you@university.edu" },
+]
+
+# ---------------------------------------------------------------------------
+# Dependencies: pin minimums only (let the solver find compatible versions)
+# Can install all these with: pip install -e .
+# ---------------------------------------------------------------------------
+dependencies = [
+    "numpy >= 1.24",
+    "scipy >= 1.11",
+    "matplotlib >= 3.7",
+    "xarray >= 2023.6",
+    "netCDF4 >= 1.6",
+]
+
+# ---------------------------------------------------------------------------
+# Optional dependencies — install these too with: pip install -e ".[dev]"
+# ---------------------------------------------------------------------------
+[project.optional-dependencies]
+dev = [
+    "pytest >= 7.4",
+    "pytest-cov >= 4.1",
+    "ruff >= 0.4",            # fast linter + formatter
+]
+docs = [
+    "sphinx >= 7.0",
+    "sphinx-rtd-theme >= 2.0",
+]
+
+[project.urls]
+Repository = "https://github.com/yourname/myproject"
+Documentation = "https://github.com/yourname/myproject/docs"
+
+# ---------------------------------------------------------------------------
+# Tool configuration: Practically infinite available but should at least set
+# up testing and formatting options
+# ---------------------------------------------------------------------------
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["py-tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+]
+
+[tool.ruff]
+# Exclude a variety of commonly ignored directories.
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".ipynb_checkpoints",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pyenv",
+    ".pytest_cache",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    ".vscode",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "site-packages",
+    "venv",
+]
+
+line-length = 120
+indent-width = 4
+
+# Assume Python 3.13
+target-version = "py313"
+
+[tool.ruff.lint]
+# Linter options (you can look these up)
+select = ["E4", "E7", "E9", "F", "I", "UP", "NPY", "W505"]
+ignore = []
+fixable = ["ALL"]
+unfixable = []
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+# Similar options to Black formatter
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+docstring-code-format = true
+docstring-code-line-length = "dynamic"
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 120
