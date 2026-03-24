@@ -1,6 +1,7 @@
 import numpy as np
 from typing import Union
 
+
 def get_wavenumber(omega: Union[float, np.ndarray], h: Union[float, np.ndarray]) -> Union[float, np.ndarray]:
     """
     Calculate wavenumber from the surface gravity wave dispersion relation using Newton's method.
