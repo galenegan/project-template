@@ -40,6 +40,5 @@ ax.plot(x, out["u_wave"], label="Wave", alpha=0.8)
 ax.legend()
 ax.set_xlabel("Sample Number")
 ax.set_ylabel(f"Velocity (m/s)")
-fig.autofmt_xdate()
 plt.show()
 
